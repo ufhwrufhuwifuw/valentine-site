@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Валентинка</title>
+<style>
+body {
+  margin:0;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:#ffe4ec;
+  font-family:Arial,sans-serif;
+  text-align:center;
+}
+h1 { color:#ff4d6d; margin-bottom:20px; }
+img { width:200px; margin-bottom:20px; border-radius:10px; }
+button {
+  padding:15px 30px;
+  font-size:20px;
+  margin:10px;
+  border-radius:10px;
+  border:none;
+  cursor:pointer;
+  position:relative;
+}
+#yesBtn { background:#ff4d6d; color:white; }
+#noBtn { background:#ccc; }
+</style>
+</head>
+<body>
+
+<h1>Ты будешь моей валентинкой?</h1>
+
+<img src="images/first_photo.jpg" alt="Валентинка">
+
+<button id="yesBtn">Да</button>
+<button id="noBtn">Нет</button>
+
+<script>
+var yesBtn = document.getElementById('yesBtn');
+var noBtn = document.getElementById('noBtn');
+
+var texts = ["Нет","Не надо","Не жми","Подумай ещё"];
+var i = 0;
+var scale = 1;
+
+// кнопка "Нет" — убегает и меняет текст
+noBtn.onclick = noBtn.ontouchstart = function() {
+  noBtn.textContent = texts[i];
+  i = (i + 1) % texts.length;
+  noBtn.style.transform = 'translate(' + (Math.random()*100-50) + 'px,' + (Math.random()*50-25) + 'px)';
+}
+
+// кнопка "Да" — увеличивается и ведёт на yes.html
+yesBtn.onclick = yesBtn.ontouchstart = function() {
+  scale += 0.2;
+  yesBtn.style.transform = 'scale(' + scale + ')';
+  setTimeout(function(){ window.location.href='yes.html'; }, 300);
+}
+</script>
+
+</body>
+</html>
